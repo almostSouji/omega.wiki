@@ -85,7 +85,3 @@ It can be broken down into information fields and detection logic.
 ## Detection logic
 
 Each rule has a `detection` key, which holds a set of named properties as well as a `condition` key with a boolean expression including those named properties.
-
-> [!NOTE]  
-> Stub
-
