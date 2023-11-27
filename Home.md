@@ -34,6 +34,33 @@ level: medium
 
 It can be broken down into information fields and detection logic.
 
+## Information fields
+
+- MUST `title`: Short title describing the rule (min 1, max 256)
+- SHOULD `id`: UUID ([generator](https://www.uuidgenerator.net/version4))
+- SHOULD `description`: A longer description of the document, should start with "Detects"
+- SHOULD `level`: Threat level: `informational | low | medium | high | critical`
+- CAN `status`: Rule stability status: `unsupported | deprecated | experimental | test | stable`
+- CAN `references`: A List of external references that explain this rule and its use
+- CAN `author`: Rule author
+- CAN `date`: Rule creation date `yyyy/mm/dd`
+- CAN `modified`: When the rule was last modified `yyyy/mm/dd`
+
+
+export type DiscordSigmaRule = {
+  title: string;
+  id?: string;
+  status?: string;
+  description?: string;
+  references?: string[];
+  author?: string;
+  date?: string;
+  tags?: string[];
+  detection: DSDetectionRecord;
+  falsepositives?: string[];
+  level?: string;
+};
+
 ## Detection logic
 
 Each rule has a `detection` key, which holds a set of named properties as well as a `condition` key with a boolean expression including those named properties.
