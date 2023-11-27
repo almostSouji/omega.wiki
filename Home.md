@@ -9,7 +9,7 @@ Each rule lives in its own `.yml` file, combining informational fields with dete
 An example rule could look like this:
 
 ```yml
-# ./rules/malicious_user_pattern.yml
+# ./rules/sharkhaters_anonymous.yml
 title: Sharkhaters anonymous
 id: 2f4eb6e6-5900-40ea-8f46-8cd2b9866f54
 status: test
