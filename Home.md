@@ -55,13 +55,23 @@ It can be broken down into information fields and detection logic.
 >     type: obsolete
 > ```
 
-**SHOULD** `id`: UUID ([generator](https://www.uuidgenerator.net/version4))
-> [!NOTE] 
-> The `id` attribute should change in case of major rule changes (detection logic), derivation of a new rule, merge of rules
+> [!IMPORTANT] 
+> **MUST** `modified`: When one of the following changed: detection section, level, deprecation status, title
+
+<details>
+<summary>Recommended optional fields</summary>
+
+**SHOULD** `id`: UUID ([generator](https://www.uuidgenerator.net/version4))   
+The `id` attribute should change in case of major rule changes (detection logic), derivation of a new rule, merge of rules
 
 **SHOULD** `description`: A longer description of the document, should start with "Detects" (max. 65,535 characters)
 
 **SHOULD** `level`: Threat level: `informational | low | medium | high | critical`
+
+</details>
+
+<details>
+<summary>Other optional fields</summary>
 
 **CAN** `status`: Rule stability status: `unsupported | deprecated | experimental | test | stable`
 
@@ -72,16 +82,51 @@ It can be broken down into information fields and detection logic.
 **CAN** `date`: Rule creation date `yyyy/mm/dd`
 
 **CAN** `modified`: When the rule was last modified `yyyy/mm/dd`
-  
-> [!IMPORTANT] 
-> **MUST** `modified`: When one of the following changed: detection section, level, deprecation status, title
 
 **CAN** `fields`: Data fields that could be interesting for further analysis 
 
 **CAN** `falsepositives`: A list of false positives that may occur 
 
 **CAN** `tags`: Namespaced tags, for example [`tlp.clear`](https://www.first.org/tlp/) (mitre CVE `cve.1.1`, STP `stp.1`, CAR `car.2016-04-05`, let's be real. It's doubtful that anything but TLP becomes relevant for this project)
+</details>
 
 ## Detection logic
 
 Each rule has a `detection` key, which holds a set of named properties as well as a `condition` key with a boolean expression including those named properties.
+
+For example, if you know of a specific name pattern that is used by attackers, you could define the property "the username always ends with 'hater'" like this:
+
+```yml
+detection:
+ namePattern:
+  username|endswith: hater
+```
+_Note: The name can be arbitrarily chosen (here `namePattern`) but should not contain spaces to not interfere with the condition parsing_
+
+To complete the detection logic, add a condition. This tells the rule engine how to combine and interpret multiple properties
+
+```yml
+detection:
+ namePattern:
+  username|endswith: hater
+ condition: namePattern
+```
+_Note: This is the simplest possible condition, just one property_
+
+If you want to filter false positives or generally narrow down matches you might want to employ more complex conditions:
+
+```
+detection:
+  namePattern:
+    - username|endswith: hater
+    - username|startswith: nosharks
+  avatarHash:
+    - f607f494c
+    - f72f67fb0
+  condition: avatarHash and namePattern
+```
+
+Here multiple things happen at once, so let's break it down:
+- The `namePattern` property holds a dictionary of keys and values. These are connected with a logical OR. Accordingly, this property matches usernames that end with "hater" or start with "nosharks"
+- The `avatarHash` property holds a list of strings. These are evaluated against the entire structure (not just a specific attribute, like `username` above). Since avatar hashes are included in the full structure, this will match any structures that include `f607f494c` or `f72f67fb0`
+- The `condition` is a boolean expression, evaluating to true only if both the detection properties `avatarHash` and `namePattern` evaluate to true.
