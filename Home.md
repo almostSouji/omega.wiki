@@ -146,3 +146,18 @@ Breakdown of the above detection logic:
 
 > [!NOTE]  
 > Note the difference! A list of dictionaries (same as a list of strings) is connected with OR, while dictionary keys (here) are connected with AND
+
+# String wildcards
+
+- `?`: Wildcard a single character (example: `f?o` will match "foo", "fxo" etc.)
+- `*`: Unbounded wildcard (example: `f*o` will match "foo", "fxyzo" etc.)
+
+> [!NOTE]  
+> String wildcards work with most value modifiers
+
+# Value modifiers
+
+- `string|contains`: wrap the value in unbounded wildcards
+- `string|startswith`: append unbounded wildcard
+- `string|endswith`: prepend unbounded wildcard
+- `string|re`: interpret the value as a regular expression (`?`, `*` are also interpreted within the context of the regular expression, not as rule wildcards)
