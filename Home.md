@@ -161,3 +161,6 @@ Breakdown of the above detection logic:
 - `string|startswith`: append unbounded wildcard
 - `string|endswith`: prepend unbounded wildcard
 - `string|re`: interpret the value as a regular expression (`?`, `*` are also interpreted within the context of the regular expression, not as rule wildcards)
+
+> [!WARNING]  
+> In contrast to the sigma rule specification, modifiers cannot be chained yet (this would not make much sense with the currently supported modifiers anyways)
