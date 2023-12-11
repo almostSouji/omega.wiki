@@ -161,14 +161,22 @@ Breakdown of the above detection logic:
 - `key|contains`: wrap the value in unbounded wildcards
 - `key|startswith`: append unbounded wildcard
 - `key|endswith`: prepend unbounded wildcard
+- `key|date`: transform the string to a date and apply further date modifiers (see section below)
 - `key|re`: interpret the value as a regular expression (`?`, `*` are also interpreted within the context of the regular expression, not as rule wildcards)
 
 ## Dates
 > [!WARNING]  
-> Date conversion is experimental. If you need more complex matching, consider evaluating days as a `string` instead, using wildcards.   
+> Date conversion is experimental. If you need more complex matching, consider using wildcards to evaluate days as a `string` instead.   
 > Patterns in the `yyyy/dd/mm` format are evaluated as UTC!   
 > Time values are assumed to arrive in [ISO:8601](https://en.wikipedia.org/wiki/ISO_8601)   
 
 - `key|date|sameday`: date is on the same day (year, month, date match)
-- `key|date|before`: value is before the specified ate (ms precision)
+- `key|date|before`: value is before the specified date (ms precision)
 - `key|date|after`: value is after the specified date (ms precision)
+
+## Numbers
+- `key|lt` `key|<`: evaluate the number to be lesser than the specified value
+- `key|lte` `key|<=`: evaluate the number to be lesser than or equal to the specified value
+- `key|gt` `key|>`: evaluate the number to be greater than the specified value
+- `key|gte` `key|>=`: evaluate the number to be greater than or equal to the specified value
+
