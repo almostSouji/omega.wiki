@@ -71,7 +71,7 @@ The `id` attribute should change in case of major rule changes (detection logic)
 </details>
 
 <details>
-<summary>Other optional fields</summary>
+<summary>Other optional fields (any arbitrary fields are generally ignored but returned)</summary>
 
 **CAN** `status`: Rule stability status: `unsupported | deprecated | experimental | test | stable`
 
