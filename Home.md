@@ -166,13 +166,18 @@ Breakdown of the above detection logic:
 
 ## Dates
 > [!WARNING]  
-> Date conversion is experimental. If you need more complex matching, consider using wildcards to evaluate days as a `string` instead.   
+> Date conversion is experimental.
+
+> [!IMPORTANT] 
 > Patterns in the `yyyy/dd/mm` format are evaluated as UTC!   
-> Time values are assumed to arrive in [ISO:8601](https://en.wikipedia.org/wiki/ISO_8601)   
+> Time values are assumed to arrive in [ISO:8601](https://en.wikipedia.org/wiki/ISO_8601)
 
 - `key|date|sameday`: date is on the same day (year, month, date match)
 - `key|date|before`: value is before the specified date (ms precision)
 - `key|date|after`: value is after the specified date (ms precision)
+
+> [!NOTE] 
+> If you need more complex matching, consider using wildcards to evaluate days as a [ISO:8601](https://en.wikipedia.org/wiki/ISO_8601) string instead.   
 
 ## Numbers
 - `key|lt` `key|<`: evaluate the number to be lesser than the specified value
