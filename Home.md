@@ -156,11 +156,19 @@ Breakdown of the above detection logic:
 > String wildcards work with most value modifiers
 
 # Value modifiers
+## String modifiers
 
-- `string|contains`: wrap the value in unbounded wildcards
-- `string|startswith`: append unbounded wildcard
-- `string|endswith`: prepend unbounded wildcard
-- `string|re`: interpret the value as a regular expression (`?`, `*` are also interpreted within the context of the regular expression, not as rule wildcards)
+- `key|contains`: wrap the value in unbounded wildcards
+- `key|startswith`: append unbounded wildcard
+- `key|endswith`: prepend unbounded wildcard
+- `key|re`: interpret the value as a regular expression (`?`, `*` are also interpreted within the context of the regular expression, not as rule wildcards)
 
+## Dates
 > [!WARNING]  
-> In contrast to the sigma rule specification, modifiers cannot be chained yet (this would not make much sense with the currently supported modifiers anyways)
+> Date conversion is experimental. If you need more complex matching, consider evaluating days as a `string` instead, using wildcards.   
+> Patterns in the `yyyy/dd/mm` format are evaluated as UTC!   
+> Time values are assumed to arrive in [ISO:8601](https://en.wikipedia.org/wiki/ISO_8601)   
+
+- `key|date|sameday`: date is on the same day (year, month, date match)
+- `key|date|before`: value is before the specified ate (ms precision)
+- `key|date|after`: value is after the specified date (ms precision)
