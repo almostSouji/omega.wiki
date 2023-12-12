@@ -1,4 +1,3 @@
-# How to write a Discord Sigma rule
 ## What is a Discord Sigma rule
 
 Discord Sigma is closely built around [sigma rules](https://sigmahq.io/). Instead of analyzing and matching log data, Discord Sigma evaluates Discord structures against specified rules.
