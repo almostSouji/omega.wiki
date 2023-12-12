@@ -1,9 +1,7 @@
-## What is a Discord Sigma rule
+## What is a rule
 
-Discord Sigma is closely built around [sigma rules](https://sigmahq.io/). Instead of analyzing and matching log data, Discord Sigma evaluates Discord structures against specified rules.
+This project is closely built around and on top of [sigma rules](https://sigmahq.io/). Instead of analyzing and matching log data, this project allows the evaluation of arbitrary JavaScript objects, which requires some extensions in [[value modifiers|value modifiers]]
 Each rule lives in its own `.yml` file, combining informational fields with detection syntax.
-
-## Anatomy of a Discord Sigma rule
 
 An example rule could look like this:
 
