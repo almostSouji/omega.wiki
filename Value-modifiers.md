@@ -16,7 +16,7 @@ Value modifiers have the shape `key|modifiername` and are appended to the attrib
 
 > [!IMPORTANT] 
 > Patterns in the `yyyy/dd/mm` format are evaluated as UTC!   
-> Timestamps are assumed to arrive in [ISO:8601](https://en.wikipedia.org/wiki/ISO_8601)
+> Timestamps are assumed to arrive in [ISO:8601](https://en.wikipedia.org/wiki/ISO_8601) or JavaScript Date objects.
 
 - `key|date|sameday`: date is on the same day (year, month, date match)
 - `key|date|before`: value is before the specified date (ms precision)
