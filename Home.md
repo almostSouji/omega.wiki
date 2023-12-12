@@ -155,6 +155,11 @@ Breakdown of the above detection logic:
 > [!NOTE]  
 > String wildcards work with most value modifiers
 
+# Property key accessors
+
+Contrary to sigma rules, this project has to deal with nested javascript objects, hence allowing property accessors is vital.   
+You can access nested properties by `.` notation: `key.prop.subprop`. For example `author.username|startswith: foo` could evaluate a message against its author's username.
+
 # Value modifiers
 ## String modifiers
 
@@ -184,4 +189,3 @@ Breakdown of the above detection logic:
 - `key|lte` `key|<=`: evaluate the number to be lesser than or equal to the specified value
 - `key|gt` `key|>`: evaluate the number to be greater than the specified value
 - `key|gte` `key|>=`: evaluate the number to be greater than or equal to the specified value
-
