@@ -23,7 +23,7 @@ Value modifiers have the shape `key|modifiername` and are appended to the attrib
 - `key|date|after`: value is after the specified date (ms precision)
 
 > [!NOTE] 
-> If you need more complex matching, consider using [[wildcards|nameofwikipage]] to evaluate days as [ISO:8601](https://en.wikipedia.org/wiki/ISO_8601) string instead.   
+> If you need more complex matching, consider using [[wildcards|string wildcards]] to evaluate days as [ISO:8601](https://en.wikipedia.org/wiki/ISO_8601) string instead.   
 
 ## Numbers
 - `key|lt` `key|<`: evaluate the number to be lesser than the specified value
