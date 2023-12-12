@@ -7,14 +7,12 @@ Value modifiers have the shape `key|modifiername` and are appended to the attrib
 - `key|contains`: wrap the value in unbounded wildcards
 - `key|startswith`: append unbounded wildcard
 - `key|endswith`: prepend unbounded wildcard
-- `key|date`: transform the string to a date and apply further date modifiers (see section below)
-- `key|snowflake`: interpret the string as a snowflake, transform it to a date and apply further date modifiers (see section below)
-- `key|snowflake(epoch)`: epoch can be any of `discord` `twitter` or a custom numerical value (interpreted as BigInt).
+- `key|date`: transform the string to a date and apply further [date](#dates) modifiers
+- `key|snowflake`: interpret the string as a [snowflake](https://github.com/twitter-archive/snowflake/tree/snowflake-2010), transform it to a date and apply further [date](#dates) modifiers
+- `key|snowflake(epoch)`: [epoch](https://github.com/twitter-archive/snowflake/tree/snowflake-2010) can be any of `discord`, `twitter`, `x`, or a custom numerical value (interpreted as BigInt). The default epoch is `0`
 - `key|re`: interpret the value as a regular expression (`?`, `*` are also interpreted within the context of the regular expression, not as rule wildcards)
 
 ## Dates
-> [!WARNING]  
-> Date conversion is experimental.
 
 > [!IMPORTANT] 
 > Patterns in the `yyyy/dd/mm` format are evaluated as UTC!   
@@ -25,7 +23,7 @@ Value modifiers have the shape `key|modifiername` and are appended to the attrib
 - `key|date|after`: value is after the specified date (ms precision)
 
 > [!NOTE] 
-> If you need more complex matching, consider using wildcards to evaluate days as a [ISO:8601](https://en.wikipedia.org/wiki/ISO_8601) string instead.   
+> If you need more complex matching, consider using wildcards to evaluate days as [ISO:8601](https://en.wikipedia.org/wiki/ISO_8601) string instead.   
 
 ## Numbers
 - `key|lt` `key|<`: evaluate the number to be lesser than the specified value
