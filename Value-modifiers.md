@@ -10,7 +10,7 @@ Value modifiers have the shape `key|modifiername` and are appended to the attrib
 - `key|date`: transform the string to a date and apply further [date](#dates) modifiers
 - `key|snowflake`: interpret the string as a [snowflake](https://github.com/twitter-archive/snowflake/tree/snowflake-2010), transform it to a date and apply further [date](#dates) modifiers
 - `key|snowflake(epoch)`: [epoch](https://github.com/twitter-archive/snowflake/tree/snowflake-2010) can be any of `discord`, `twitter`, `x`, or a custom numerical value (interpreted as BigInt). The default epoch is `0`
-- `key|re`: interpret the value as a regular expression (`?`, `*` are also interpreted within the context of the regular expression, not as rule wildcards)
+- `key|re`: interpret the value as a regular expression (`?`, `*` are also interpreted within the context of the regular expression, not as [[wildcards|string wildcards]])
 
 ## Dates
 
