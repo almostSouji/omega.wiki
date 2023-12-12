@@ -31,4 +31,4 @@ falsepositives:
 level: medium
 ```
 
-It can be broken down into information fields and detection logic.
+It can be broken down into [[information fields|rule fields]] and [[detection logic|detection logic]].
