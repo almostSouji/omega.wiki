@@ -18,9 +18,9 @@ The easiest way to get started is by introducing a `rules/` folder in your proje
 > [!NOTE]  
 > This rule will resolve subdirectories starting at the provided path!
 
-### Remote rules
+### Remote rule repositories
 
-If you want to collaborate on rules and use them across projects, you can host the rules in GitHub repositories as well! To load remote rule repositories, use the `loadRuleRepositoryInto()` method and provide the repository owner, name, the path to start looking for rules and a reference to the rules cache to fill.
+If you want to collaborate on rules and use them across projects, you can host the rules in GitHub repositories as well! To load remote rule repositories, use the `loadRuleRepositoryInto()` method and provide the repository owner, name, the path to start looking for rules and a reference to the rules cache to fill. To make it clear: Rule repositories are just public GitHub repositories that include `.yml` rule files.
 
 > [!NOTE]  
 > This rule will resolve subdirectories starting at the provided path, if you wish to start looking at the root, use `""`!
