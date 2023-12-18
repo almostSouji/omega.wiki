@@ -4,7 +4,7 @@
 
 When it comes down to it, a rule cache is just a base JavaScript Map structure mapping the file name to the Rule structure (`Map<string, Rule>`). You can import the `Rule` type from `omega-rules` to build custom rule caches.
 
-The repository has a `createRuleCache()` function to obtain such a Map, which is globally accessible through `getRuleChache()` afterward.
+The repository has a `createRuleCache()` function to obtain such a Map, which is globally accessible through `getRuleChache()` afterward. You can also manually obtain it through tsyringe with the exported `kRules` key.
 
 > [!NOTE]  
 > For now, this just provides one single Map. If you want a more complex rule cache setup, build your caches from scratch. They are just Maps.
