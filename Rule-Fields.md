@@ -1,5 +1,7 @@
 ## Fields
 
+The Omega field specification tries to follow the [Sigma specification](https://sigmahq.io/sigma-specification/Sigma_specification.html) relatively closely.
+
 > [!IMPORTANT]  
 > **MUST** `title`: Short title describing the rule (min 1, max 256)
 
