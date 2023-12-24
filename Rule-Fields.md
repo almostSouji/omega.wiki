@@ -20,7 +20,7 @@
 > ```
 
 > [!IMPORTANT] 
-> **MUST** `modified`: When one of the following changed: detection section, level, deprecation status, title
+> **MUST** `modified`: If one of the following changed: detection section, level, deprecation status, title
 
 ## Recommended optional fields
 
