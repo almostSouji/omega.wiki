@@ -16,11 +16,11 @@ The repository has a `createRuleCache()` function to obtain such a Map, which is
 The easiest way to get started is by introducing a `rules/` folder in your project and manually filling it with the rules you want to apply. Use the `loadRulesInto()` method providing a string containing the rules directory path and a reference to the cache to fill.
 
 > [!NOTE]  
-> This rule will resolve subdirectories starting at the provided path!
+> This method will resolve subdirectories starting at the provided path!
 
 ### Remote rule repositories
 
 If you want to collaborate on rules and use them across projects, you can host the rules in GitHub repositories as well! To load remote rule repositories, use the `loadRuleRepositoryInto()` method and provide the repository owner, name, the path to start looking for rules and a reference to the rules cache to fill. To make it clear: Rule repositories are just public GitHub repositories that include `.yml` rule files.
 
 > [!NOTE]  
-> This rule will resolve subdirectories starting at the provided path, if you wish to start looking at the root, use `""`!
+> This method will resolve subdirectories starting at the provided path, if you wish to start looking at the root, use `""`!
