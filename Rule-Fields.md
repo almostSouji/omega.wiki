@@ -9,14 +9,14 @@
 
 > [!IMPORTANT]
 > **MUST** (if applicable) `related`: List of records for related rules (when derived, changed, superseding, etc.). Omit if not applicable.   
-> `type` relation type of the referenced rule `derived | obsoleted | merged | renamed | similar`
+> `type` relation type of the referenced rule `derived | obsoletes | merged | renamed | similar`
 >  
 > ```yml
 > related:
 >   - id: 08fbc97d-0a2f-491c-ae21-8ffcfd3174e9
 >     type: derived
 >   - id: 929a690e-bef0-4204-a928-ef5e620d6fcc
->     type: obsolete
+>     type: obsoletes
 > ```
 
 > [!IMPORTANT] 
