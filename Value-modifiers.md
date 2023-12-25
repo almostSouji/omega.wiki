@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > This is not a 1:1 mapping with the Sigma specification   
-> - Adds date and number modifiers  
+> - Adds date modifiers  
 > - Adds modifier arguments  
 > - **Omits** some of the Sigma modifiers specific to networks.
 
