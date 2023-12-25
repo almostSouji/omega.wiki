@@ -22,7 +22,7 @@ The Omega field specification tries to follow the [Sigma specification](https://
 
 > [!NOTE] 
 > Using optional fields against the specification will result in warnings, not errors when validating rules.   
-> You can ignore these if you wish, but in the interest of reasonable standards, it is recommended top stick to the specification.
+> You can ignore these if you wish, but in the interest of reasonable standards, it is recommended to stick to the specification.
 
 **SHOULD** `id`: UUID ([generator](https://www.uuidgenerator.net/version4))   
 The `id` attribute should change in case of major rule changes (detection logic), derivation of a new rule, merge of rules
