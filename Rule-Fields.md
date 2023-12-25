@@ -27,7 +27,7 @@ The Omega field specification tries to follow the [Sigma specification](https://
 **SHOULD** `id`: UUID ([generator](https://www.uuidgenerator.net/version4))   
 The `id` attribute should change in case of major rule changes (detection logic), derivation of a new rule, merge of rules
 
-**SHOULD** `description`: A longer description of the document, should start with "Detects" (max. 65,535 characters)
+**SHOULD** `description`: A longer description of the document, should start with "This rule detects" (max. 65,535 characters)
 
 **SHOULD** `level`: Threat level: `informational | low | medium | high | critical`
 
