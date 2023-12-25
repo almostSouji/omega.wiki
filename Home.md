@@ -3,7 +3,7 @@
 Omega rules are a [SIEM](https://en.wikipedia.org/wiki/Security_information_and_event_management) detection format for JavaScript objects. They try to follow the [Sigma rule specification](https://sigmahq.io/sigma-specification/Sigma_specification.html) relatively closely but extend it with some useful modifiers to deal with dates and snowflakes. It is worthwhile to read through https://sigmahq.io/docs/basics/rules.html to understand the basic concepts of the format!
 
 
-## Example use
+## Example use for the evaluation library
 
 ```ts
 import { createRuleCache, loadRulesInto, loadRuleRepositoryInto, getRuleCache, evaluateOmega } from "omega-rules";
