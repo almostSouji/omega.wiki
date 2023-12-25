@@ -4,7 +4,7 @@
 > This is not a 1:1 mapping with the Sigma specification   
 > - Adds date modifiers  
 > - Adds modifier arguments  
-> - **Omits** some of the Sigma modifiers specific to networks.
+> - **Omits** some of the Sigma modifiers specific to networks and encoding. Some of these might be added later!
 
 Value modifiers have the shape `key|modifiername` and are appended to the attribute key. Some data types take arguments for value modifiers, these are wrapped in `()` after the modifier name (e.g. `key|snowflake(x)`). Some data types allow for chaining in modifiers, for example, `key|snowflake|before`.
 
