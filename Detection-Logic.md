@@ -1,56 +1,108 @@
 # Detection logic
 
-Each rule has a `detection` key, which holds a set of named properties as well as a `condition` key with a boolean expression including those named properties.
+> [!IMPORTANT]  
+> Every rule **MUST** have a `detection` key   
+> Every `detection` section **MUST** have a `condition` key   
 
-For example, if you know of a specific name pattern that is used by attackers, you could define the property "the username always ends with 'hater'" like this:
+The `detection` section defines a set of selections and their definitions that are evaluated to a boolean value and the `detection` expression combines these selections.
 
-```yml
-detection:
- namePattern:
-  username|endswith: hater
-```
-_Note: The name can be arbitrarily chosen (here `namePattern`) but should not contain spaces to not interfere with the condition parsing_
+Selection keys can theoretically be named whatever you want, but there is a standard of using `selection` for basic selection operations and `filter` for selections that narrow the selection down. They can however not include spaces (since this messes with the condition parser).
 
-To complete the detection logic, add a condition. This tells the rule engine how to combine and interpret multiple properties
-
-```yml
-detection:
- namePattern:
-  username|endswith: hater
- condition: namePattern
-```
-_Note: This is the simplest possible condition, just one property_
-
-If you want to filter false positives or generally narrow down matches you might want to employ more complex conditions:
-
-```yml
-detection:
-  namePattern:
-    - username|endswith: hater
-    - username|startswith: nosharks
-  avatarHash:
-    - f607f494c
-    - f72f67fb0
-  condition: avatarHash and namePattern
-```
-
-Breakdown of the above detection logic:
-- The `namePattern` property holds a list of dictionaries with keys and values. These are connected with a logical OR. Accordingly, this property matches usernames that end with "hater" or start with "nosharks"
-- The `avatarHash` property holds a list of strings. These are evaluated against the entire structure (not just a specific attribute, like `username` above). Since avatar hashes are included in the full structure, this will match any structures that include `f607f494c` or `f72f67fb0`
-- The `condition` is a boolean expression, evaluating to true only if both the detection properties `avatarHash` and `namePattern` evaluate to true.
+A very simple detection setup could be "if the username is omega":
 
 ```yml
 detection:
   selection:
-    username|endswith: hater
-    username|startswith:
-     - no
-     - shark
+    username: omega
   condition: selection
 ```
-Breakdown of the above detection logic:
-- The `selection` parameter holds a dictionary with keys and values. Thes are connected with a logical AND.
-- Usernames have to end with "hater" AND also start with "no" OR "shark" (compare to the list example just above)
+
+## OR
+
+Like sigma, omega uses YAML `list` syntax (dashes in front of every entry) to represent OR operations:
+
+```yml
+detection:
+  selection:
+    fieldname:
+      - this # OR
+      - that
+  condition: selection
+```
+
+This also works across fields, with a `list` of key-value pairs:
+
+```yml
+detection:
+  selection:
+    - fieldname: this # OR
+    - otherfieldname: that
+  condition: selection
+```
+
+## AND
+
+Like sigma, omega uses YAML `dictionary` syntax (no dashes) to represent AND operations:
+
+```yml
+detection:
+  selection:
+    fieldname: this # AND
+    otherfieldname: that
+  condition: selection
+```
+
+## Detection Methods
+### Keywords
+
+If you do not specify a field name the pattern is evaluated against the entire structure, stringified. As stated above, `keywords` can be an arbitrary selection key, but using `keywords` is standard.
+
+```yml
+detection:
+  keywords:
+    - this # OR
+    - that # OR
+    - foo # OR
+    - bar
+  condition: keywords
+```
+> [!WARNING]  
+> Keywords are evaluated against the entire stringified structure!   
+> Using specific field names will almost always be faster!
+
+### Field value
+
+If you specify a key-value pair (YAML `dictionary`), the pattern is evaluated against that specific object field name.
+
+```yml
+detection:
+  selection:
+    username: Omega
+  condition: selection
+```
+
+To check for multiple conditions, specify multiple keys!
+
+```yml
+detection:
+  selection:
+    username: Omega # AND where
+    displayname: Sigma
+  condition: selection
+```
+
+### Field list
+
+If you specify a list of key-value pairs, the pattern is evaluated against each specific object field name and value.
+
+```yml
+detection:
+  selection:
+    - username: Omega # OR where
+    - displayname: Sigma # OR where
+    - avatar|contains: 8f50eb
+  condition: selection
+```
 
 > [!NOTE]  
-> Note the difference! A list of dictionaries (same as a list of strings) is connected with OR, while dictionary keys (here) are connected with AND
+> Read more about [[value modifiers]]  `|contains` 
