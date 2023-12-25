@@ -5,11 +5,11 @@ Omega rules are a [SIEM](https://en.wikipedia.org/wiki/Security_information_and_
 ## Example use
 
 ```ts
-import { createRuleCache } from "omega-rules";
+import { createRuleCache, loadRulesInto, loadRuleRepositoryInto, getRuleCache, evaluateOmega } from "omega-rules";
 
 const ruleCache = createRuleCache(); // initialize the rule cache
 await loadRulesInto("../rules", ruleCache); // fill it with local rules...
-await loadRulerepository("ownername", "repositoryname", "path/to/rulesfolder", ruleCache); // or load rules from a GitHub rules repository
+await loadRuleRepositoryInto("ownername", "repositoryname", "path/to/rulesfolder", ruleCache); // or load rules from a GitHub rules repository
 
 someEmitter.on("someEvent", (data) => {
   for (const rule of getRuleChache().values()) { // iterate the rule cache or get specific rules based on execution context
