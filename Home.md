@@ -1,6 +1,7 @@
 ## What are Omega rules?
 
-Omega rules are a [SIEM](https://en.wikipedia.org/wiki/Security_information_and_event_management) detection format for JavaScript objects. They try to follow the [Sigma rule specification](https://sigmahq.io/sigma-specification/Sigma_specification.html) relatively closely but extend it with some useful modifiers to deal with dates and snowflakes.
+Omega rules are a [SIEM](https://en.wikipedia.org/wiki/Security_information_and_event_management) detection format for JavaScript objects. They try to follow the [Sigma rule specification](https://sigmahq.io/sigma-specification/Sigma_specification.html) relatively closely but extend it with some useful modifiers to deal with dates and snowflakes. It is worthwhile to read through https://sigmahq.io/docs/basics/rules.html to understand the basic concepts of the format!
+
 
 ## Example use
 
@@ -23,12 +24,8 @@ someEmitter.on("someEvent", (data) => {
 
 ```
 
-## Interested?
+## Differences to Sigma rules
 
-If this sounds useful to you, you can find further information about writing rules and how they are evaluated in this wiki
-
-> [!WARNING]
-> This is more of a proof of concept and not optimized for use at scale, so use it at your own risk!   
-> Despite writing tests for rule evaluation and validation, I cannot guarantee that there aren't edge cases I have forgotten about.   
-> I wrote this to better understand detection logic and use this in my own, very limited, scope.   
-> That being said if you want to contribute tests, extensions, or code improvements, feel free!
+- Omega is not compiling queries for use in other systems but offers a homebrew evaluation engine
+- Omega rules do not require a `logsource`
+- Omega allows using some custom [[value modifiers]] for dates and snowflakes
