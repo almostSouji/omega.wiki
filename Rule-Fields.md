@@ -3,16 +3,10 @@
 The Omega field specification tries to follow the [Sigma specification](https://sigmahq.io/sigma-specification/Sigma_specification.html) relatively closely.
 
 > [!IMPORTANT]  
-> **MUST** `title`: Short title describing the rule (min 1, max 256)
-
-> [!IMPORTANT]
-> **MUST** `detection`: Detection section, see below
-
-
-> [!IMPORTANT]
-> **MUST** (if applicable) `related`: List of records for related rules (when derived, changed, superseding, etc.). Omit if not applicable.   
-> `type` relation type of the referenced rule `derived | obsoletes | merged | renamed | similar`
->  
+> **MUST** have `title`: Short title describing the rule (min 1, max 256)   
+> **MUST** have `detection`: [[detection logic]]   
+> **MUST** (if applicable) have `related`: List of records for related rules (when derived, changed, superseding, etc.). Omit if not applicable.   
+> `type` relation type of the referenced rule `derived | obsoletes | merged | renamed | similar`   
 > ```yml
 > related:
 >   - id: 08fbc97d-0a2f-491c-ae21-8ffcfd3174e9
@@ -20,9 +14,9 @@ The Omega field specification tries to follow the [Sigma specification](https://
 >   - id: 929a690e-bef0-4204-a928-ef5e620d6fcc
 >     type: obsoletes
 > ```
-
-> [!IMPORTANT] 
-> **MUST** `modified`: If one of the following changed: detection section, level, deprecation status, title
+> **MUST** have `modified`: `yyyy/mm/dd` If one of the following changed: detection section, level, deprecation status, title
+> 
+> *The provided rule validation methods will cause errors if required fields are missing! It cannot act on requirements that depend on changes.*
 
 ## Recommended optional fields
 
