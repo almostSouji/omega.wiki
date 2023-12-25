@@ -1,26 +1,16 @@
-# Loading omega rules into the rule engine
+## Local Rules
 
-## The cache
-
-When it comes down to it, a rule cache is just a base JavaScript Map structure mapping the file name to the Rule structure (`Map<string, Rule>`). You can import the `Rule` type from `omega-rules` to build custom rule caches.
-
-The repository has a `createRuleCache()` function to obtain such a Map, which is globally accessible through `getRuleChache()` afterward. You can also manually obtain it through tsyringe with the exported `kRules` key.
+The `loadRulesInto(path: string, cache: RuleCache)` method recursively reads a folder structure from the provided path, trying to parse all `.yml` files as rules. Parsed rules are then loaded into the provided cache. This allows you to easily load rules from multiple sources into the same cache. 
 
 > [!NOTE]  
-> For now, this just provides one single Map. If you want a more complex rule cache setup, build your caches from scratch. They are just Maps.
+> `RuleCache` is a convenience type and just a `Map<string, Rule>`.
 
-## Loading rules
+## Rule Repositories
 
-### Local rules
-
-The easiest way to get started is by introducing a `rules/` folder in your project and manually filling it with the rules you want to apply. Use the `loadRulesInto()` method providing a string containing the rules directory path and a reference to the cache to fill.
+The `loadRuleRepositoryInto(owner: string, repository: string, path: string, cache: RuleCache)` method recursively reads a folder in the configured git repository starting at the provided path (use `""` if you want to read the entire repository). Parsed rules are loaded into the provided cache. A rule repository is just a GitHub repository including Omega rules.
 
 > [!NOTE]  
-> This method will resolve subdirectories starting at the provided path!
+> `RuleCache` is a convenience type and just a `Map<string, Rule>`.
 
-### Remote rule repositories
-
-If you want to collaborate on rules and use them across projects, you can host the rules in GitHub repositories as well! To load remote rule repositories, use the `loadRuleRepositoryInto()` method and provide the repository owner, name, the path to start looking for rules and a reference to the rules cache to fill. To make it clear: Rule repositories are just public GitHub repositories that include `.yml` rule files.
-
-> [!NOTE]  
-> This method will resolve subdirectories starting at the provided path, if you wish to start looking at the root, use `""`!
+> [!IMPORTANT]  
+> At the moment rule repositories have to be public to use this method. For private repositories, you will have to implement custom loading logic.
