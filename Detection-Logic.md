@@ -109,7 +109,9 @@ detection:
 
 ## Condition
 
-The `condition` key is reserved for a boolean expression that combines the other `selection` keys. In the above example, there is always just the `selection` condition to keep things simple. If you have more complex conditions, you should name your `selection` keys with verbose descriptors so the condition is easy to read and comprehend. A simple condition could be `selection and not filter`. You can also use parentheses to be even more specific! Something like `(a and b) or (c and not d) or ((not e and not f) or g)` is valid! Try to keep it simple and use the power of field lists whenever possible, to keep conditions short!
+The `condition` key is reserved for a boolean expression that combines the other `selection` keys. In the above example, there is always just the `selection` condition to keep things simple. If you have more complex conditions, you should name your `selection` keys with verbose descriptors so the condition is easy to read and comprehend. A simple condition could be `selection and not filter`.
+
+You can also use parentheses to be even more specific! Something like `(a and b) or (c and not d) or ((not e and not f) or g)` is theoretically valid! Try to keep it simple and use the power of field lists whenever possible, to keep conditions short!
 
 > [!WARNING]  
 > `1 of` and `all of` are not currently supported in omega rules!
