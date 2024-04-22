@@ -24,7 +24,7 @@ Value modifiers have the shape `key|modifiername` and are appended to the attrib
 ## Dates
 
 > [!IMPORTANT] 
-> Patterns in the `yyyy/dd/mm` format are evaluated as UTC!   
+> Patterns in the `yyyy/mm/dd` format are evaluated as UTC!   
 > Timestamps are assumed to arrive in [ISO:8601](https://en.wikipedia.org/wiki/ISO_8601) or JavaScript Date objects.
 
 - `key|date|sameday`: date is on the same day (year, month, date match)
