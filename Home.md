@@ -28,4 +28,4 @@ someEmitter.on("someEvent", (data) => {
 
 - Omega is not compiling queries for use in other systems but offers a homebrew evaluation engine
 - Omega rules do not require a `logsource`
-- Omega allows using some powerful custom [[custom value modifiers|value modifiers]] for dates and snowflakes
+- Omega allows using some powerful [[custom value modifiers|value modifiers]] for dates and snowflakes
